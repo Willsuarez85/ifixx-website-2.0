@@ -1,5 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { isRetiredService } from '../lib/seo-retired';
 import Hero from '../components/sections/Hero.astro';
 import TrustBar from '../components/sections/TrustBar.astro';
 import ServicesGrid from '../components/sections/ServicesGrid.astro';
@@ -11,6 +13,13 @@ import CTASection from '../components/sections/CTASection.astro';
 import CTAIntermediate from '../components/sections/CTAIntermediate.astro';
 import ServiceAreasGrid from '../components/sections/ServiceAreasGrid.astro';
 
+// Service list for the business's OfferCatalog: every live service page, from the same
+// collection that builds /repairs/* and /remodeling/*, so a new service appears here
+// without an edit.
+const offerCatalog = (await getCollection('services'))
+  .filter((s) => (s.data.pillar === 'repairs' || s.data.pillar === 'remodeling') && !isRetiredService(s.slug))
+  .map((s) => ({ name: s.data.title, url: `/${s.data.pillar}/${s.slug}` }));
+
 const seoTitle = "Remodeling & Handyman South Charlotte NC | iFIXX";
 const seoDescription = "Your trusted partner for quick fixes and home transformations in South Charlotte, NC. Drywall, decks and repairs today, kitchens and bathrooms when you're ready. Insured, family-owned since 2019. Call (980) 391-6833.";
 ---
@@ -19,6 +28,7 @@ const seoDescription = "Your trusted partner for quick fixes and home transforma
   title={seoTitle}
   description={seoDescription}
   canonical="/"
+  offerCatalog={offerCatalog}
 >
   <!-- Homepage Sections -->
   <!-- 1. Hero -->

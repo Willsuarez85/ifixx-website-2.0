@@ -13,7 +13,7 @@
 import { BRAND } from './agent-facts';
 import { FOUNDING_YEAR, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, areaServedSchema, openingHoursSchema } from './business-facts';
 import { GOOGLE_REVIEWS } from './google-reviews';
-import { BUSINESS_ID, SITE_URL } from './schema-graph';
+import { BUSINESS_ID, SITE_URL, absoluteUrl, ownerRef, type CatalogItem } from './schema-graph';
 
 // Las resenas del schema salen de google-reviews.ts, que es la copia verbatim del
 // perfil de Google. Antes habia dos resenas escritas a mano ("Zack A." hablando de
@@ -43,15 +43,25 @@ export const BUSINESS_DESCRIPTION =
   `Family-owned, fully insured remodeling and handyman crew serving South Charlotte, NC and nearby towns since ${FOUNDING_YEAR}. ` +
   'Kitchen and bathroom remodeling, decks and screened porches, plus the quick fixes and home repairs that open the door.';
 
-/** Nodo del negocio sin @context (va dentro del @graph de la pagina). */
-export function businessNode() {
+/** "(980) 391-6833" -> "+1-980-391-6833", the international form Google reads best. */
+const internationalPhone = (phone: string): string => {
+  const d = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return d.length === 10 ? `+1-${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : phone;
+};
+
+/**
+ * Nodo del negocio sin @context (va dentro del @graph de la pagina). El fundador es una
+ * referencia al nodo Person (#jaime) que publica cada pagina. `catalog` agrega el
+ * OfferCatalog de servicios; lo pasa la home, que lista los servicios vivos.
+ */
+export function businessNode(opts: { catalog?: CatalogItem[] } = {}) {
   return {
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     '@id': BUSINESS_ID,
     name: 'iFIXX Remodeling',
     description: BUSINESS_DESCRIPTION,
     slogan: BRAND.tagline,
-    founder: { '@type': 'Person', name: BRAND.owner },
+    founder: ownerRef,
     email: BRAND.email,
     knowsAbout: [
       'Kitchen remodeling',
@@ -67,8 +77,8 @@ export function businessNode() {
     ],
     legalName: BRAND.legalName,
     foundingDate: String(FOUNDING_YEAR),
-    telephone: BRAND.phone,
-    url: SITE_URL,
+    telephone: internationalPhone(BRAND.phone),
+    url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/ui/hero-bg.jpg`,
     logo: `${SITE_URL}/images/ui/logo.png`,
     priceRange: '$$',
@@ -85,6 +95,22 @@ export function businessNode() {
       longitude: '-80.8431',
     },
     areaServed: areaServedSchema(),
+    ...(opts.catalog && opts.catalog.length > 0
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Home repair and remodeling services',
+            itemListElement: opts.catalog.map((c) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: c.name,
+                ...(c.url ? { url: absoluteUrl(c.url) } : {}),
+              },
+            })),
+          },
+        }
+      : {}),
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: GOOGLE_RATING,

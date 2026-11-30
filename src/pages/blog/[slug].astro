@@ -1,7 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { businessRef, pageIds } from '../../lib/schema-graph';
+import { postSchema } from '../../lib/blog-schema';
 import CTASection from '../../components/sections/CTASection.astro';
 import { isRetiredService } from '../../lib/seo-retired';
 
@@ -56,39 +56,22 @@ const repairServices = allServices.filter(s => s.data.pillar === 'repairs' && !i
 const remodelingServices = allServices.filter(s => s.data.pillar === 'remodeling').slice(0, 2);
 const featuredServices = [...repairServices, ...remodelingServices];
 
-// Use cover image from post data, fallback to default
-const postImage = coverImage
-  ? `https://www.ifixxnc.com${coverImage}`
-  : "https://www.ifixxnc.com/images/ui/hero-bg.jpg";
-
-// Schema del articulo (modelo de Sebastian, ver src/lib/schema-graph.ts): el
-// BlogPosting cuelga del nodo de la pagina que publica BaseLayout, y autor y
-// editor son el negocio por @id. Antes los repetia como "Organization" con otro
-// nombre y con un logo que daba 404 (/images/logo.svg).
+// Schema del articulo: un solo bloque JSON-LD. BaseLayout publica el negocio, el
+// duenio (#jaime), el blog, la pagina (WebPage + FAQPage) y las migas; blog-schema.ts
+// deriva del frontmatter y del cuerpo el BlogPosting y su imagen principal, asi que un
+// post nuevo lo recibe sin tocar nada aqui.
 const postPath = `/blog/${post.slug}`;
-const postIds = pageIds(postPath);
-const blogPostSchema = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "@id": `${postIds.url}#article`,
-  "mainEntityOfPage": { "@id": postIds.webpage },
-  "isPartOf": { "@id": postIds.webpage },
-  "headline": title,
-  "description": excerpt,
-  "image": {
-    "@type": "ImageObject",
-    "url": postImage,
-    "width": 1200,
-    "height": 630
-  },
-  "url": postIds.url,
-  "datePublished": date.toISOString(),
-  "dateModified": date.toISOString(),
-  "author": businessRef,
-  "publisher": businessRef,
-  "articleSection": category,
-  "keywords": tags ? tags.join(", ") : ""
-};
+const { nodes: postNodes, pageExtra } = postSchema({
+  slug: post.slug,
+  title,
+  date,
+  category,
+  tags,
+  coverImage,
+  seo,
+  body: post.body,
+  faqs,
+});
 
 // FAQ: las publica BaseLayout en el nodo de la pagina, con el mismo arreglo que la
 // pagina muestra abajo; un post sin faqs no declara ninguna.
@@ -107,10 +90,9 @@ const breadcrumb = [
   ogImageAlt={coverImage ? coverAltText : undefined}
   faqs={faqs}
   breadcrumb={breadcrumb}
+  schemaNodes={postNodes}
+  pageExtra={pageExtra}
 >
-  <Fragment slot="schema">
-    <script type="application/ld+json" set:html={JSON.stringify(blogPostSchema)} />
-  </Fragment>
 
   <article>
     <!-- Hero Section -->

@@ -27,6 +27,13 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const businessRef = { '@id': BUSINESS_ID };
 
+/** The owner, published once as a Person node that the business and the blog posts point to by @id. */
+export const OWNER_ID = `${SITE_URL}/#jaime`;
+export const ownerRef = { '@id': OWNER_ID };
+
+/** The blog as a whole; every post is part of it. */
+export const BLOG_ID = `${SITE_URL}/blog#blog`;
+
 /** URL absoluta y sin barra final (la home queda como https://www.ifixxnc.com/). */
 export const absoluteUrl = (path: string): string => {
   if (!path || path === '/') return `${SITE_URL}/`;
@@ -52,6 +59,29 @@ export const websiteNode = () => ({
   name: 'iFIXX',
   inLanguage: 'en-US',
   publisher: businessRef,
+});
+
+export const ownerNode = (owner: string) => {
+  const [givenName, ...rest] = owner.trim().split(/\s+/);
+  return {
+    '@type': 'Person',
+    '@id': OWNER_ID,
+    name: owner,
+    givenName,
+    familyName: rest.join(' '),
+    jobTitle: 'Owner',
+    url: `${SITE_URL}/about`,
+    worksFor: businessRef,
+  };
+};
+
+export const blogNode = () => ({
+  '@type': 'Blog',
+  '@id': BLOG_ID,
+  url: `${SITE_URL}/blog`,
+  name: 'iFIXX Blog',
+  publisher: businessRef,
+  inLanguage: 'en-US',
 });
 
 export interface Crumb {
@@ -83,6 +113,8 @@ export const webPageNode = (opts: {
   pageType?: string;
   faqs?: Faq[];
   hasBreadcrumb?: boolean;
+  /** Extra properties for this page's node (dates, primary image). */
+  extra?: Record<string, unknown>;
 }) => {
   const ids = pageIds(opts.path);
   const baseType = opts.pageType ?? 'WebPage';
@@ -96,6 +128,7 @@ export const webPageNode = (opts: {
     inLanguage: 'en-US',
     isPartOf: { '@id': WEBSITE_ID },
     about: businessRef,
+    ...(opts.extra ?? {}),
     ...(opts.hasBreadcrumb ? { breadcrumb: { '@id': ids.breadcrumb } } : {}),
     ...(faqs.length > 0
       ? {

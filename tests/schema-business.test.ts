@@ -15,8 +15,8 @@ describe('businessNode: JSON-LD aligned to the brand facts', () => {
 
   it('slogan, founder, phone and email come from BRAND', () => {
     expect(node.slogan).toBe(BRAND.tagline);
-    expect(node.founder).toEqual({ '@type': 'Person', name: 'Jaime Aguilar' });
-    expect(node.telephone).toBe(BRAND.phone);
+    expect(node.founder).toEqual({ '@id': 'https://www.ifixxnc.com/#jaime' });
+    expect(node.telephone).toBe('+1-980-391-6833');
     expect(node.email).toBe(BRAND.email);
   });
 
