@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
 import { businessNode } from '../lib/business-schema';
+import { BRAND } from '../lib/agent-facts';
 import {
+  blogNode,
   breadcrumbNode,
+  ownerNode,
+  type CatalogItem,
   webPageNode,
   websiteNode,
   type Crumb,
@@ -34,6 +38,16 @@ export interface Props {
   faqs?: Faq[];
   /** Migas de la pagina, de la home a ella misma. */
   breadcrumb?: Crumb[];
+  /**
+   * Extra nodes for this page's single JSON-LD graph (the blog template adds the
+   * article and its image here). Also links the Blog node, so a page that sets it
+   * is part of the blog.
+   */
+  schemaNodes?: Record<string, unknown>[];
+  /** Extra properties merged into this page's WebPage node (dates, primary image). */
+  pageExtra?: Record<string, unknown>;
+  /** Service list for the business's OfferCatalog (the home page sets it). */
+  offerCatalog?: CatalogItem[];
 }
 
 const {
@@ -49,7 +63,10 @@ const {
   noindex = false,
   pageType,
   faqs,
-  breadcrumb
+  breadcrumb,
+  schemaNodes,
+  pageExtra,
+  offerCatalog
 } = Astro.props;
 const siteUrl = 'https://www.ifixxnc.com';
 // Always force www canonical — prevents duplicate indexing between ifixxnc.com and www.ifixxnc.com
@@ -64,10 +81,13 @@ const hasBreadcrumb = Array.isArray(breadcrumb) && breadcrumb.length > 0;
 const pageGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    businessNode(),
+    businessNode({ catalog: offerCatalog }),
+    ownerNode(BRAND.owner),
     websiteNode(),
-    webPageNode({ path: pagePath, name: title, description, pageType, faqs, hasBreadcrumb }),
-    ...(hasBreadcrumb ? [breadcrumbNode(pagePath, breadcrumb!)] : [])
+    ...(schemaNodes ? [blogNode()] : []),
+    webPageNode({ path: pagePath, name: title, description, pageType, faqs, hasBreadcrumb, extra: pageExtra }),
+    ...(hasBreadcrumb ? [breadcrumbNode(pagePath, breadcrumb!)] : []),
+    ...(schemaNodes ?? [])
   ]
 };
 ---
