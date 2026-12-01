@@ -73,7 +73,7 @@ Bigger projects are quoted as projects, not by the hour. A full [kitchen remodel
 A few factors will push your quote higher or lower — and knowing them helps you plan.
 
 **1. Size and complexity of the job**
-A small drywall patch takes an hour. A wall-to-ceiling repair after water damage might take four. The bigger the scope, the higher the total — even at the same hourly rate.
+A small drywall patch takes an hour. A wall-to-ceiling repair after water damage might take four. The bigger the scope, the higher the total — even at the same hourly rate. For holes, cracks and water damage, see our [drywall repair cost guide for Charlotte](/blog/drywall-repair-cost-charlotte).
 
 **2. Materials and supplies**
 Labor is one thing. If you need new trim, drywall sheets, or lumber, materials add to the total. A good handyman will itemize this clearly. Watch out for contractors who quote "all-in" with no breakdown — you can't tell if you're being marked up 200% on parts.
