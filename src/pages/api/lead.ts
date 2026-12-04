@@ -52,9 +52,12 @@ export const POST: APIRoute = async ({ request }) => {
         } = data;
 
         // 1. Validation
-        // Email is NOT required. /contact marks it optional and the endpoint rejected
-        // the submission anyway, so anyone who left it blank got a generic error and
-        // iFIXX never saw the lead. A name and a way to call back is a lead.
+        // Every lead form now marks email as required in the browser, but this endpoint
+        // deliberately does NOT require it. It once rejected submissions without an
+        // email while /contact showed the field as optional, so anyone who left it
+        // blank got a generic error and iFIXX never saw the lead. A cached copy of an
+        // older page, or a browser that skips HTML validation, can still post without
+        // an email: a name and a way to call back is a lead, so it is accepted.
         if (!firstName || !phone) {
             return new Response(
                 JSON.stringify({
