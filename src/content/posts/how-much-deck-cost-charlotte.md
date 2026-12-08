@@ -49,7 +49,7 @@ These ranges reflect 2026 Charlotte-area pricing for materials plus professional
 - **Cedar** resists rot naturally and looks warmer than pine, at a step up in price.
 - **Composite** costs more upfront but resists rot, fading, and splinters and needs almost no upkeep — no annual staining.
 
-**Pro tip**: Wood is cheaper to build; composite is often cheaper over 10-15 years once you count staining, sealing, and board replacement. Choose by how long you plan to stay in the home, not just the build price.
+**Pro tip**: Wood is cheaper to build, and at 10 years it usually still wins even after staining and sealing; composite pays off over a longer stay. Choose by how long you plan to stay in the home, not just the build price. For the 10-year math with our Charlotte starting prices, see [wood vs composite decking in Charlotte](/blog/wood-vs-composite-decking-charlotte).
 
 ### 2. Height, Structure, and Layout
 
@@ -83,12 +83,12 @@ Not every tired deck needs a full rebuild. Common Charlotte deck repairs:
 | Reinforce framing or ledger connection | $400 – $1,500 |
 | Sand, re-stain, and seal (full deck) | $800 – $2,500 |
 
-If the framing and footings are sound and only the surface is worn, a repair and re-stain buys years for a fraction of a rebuild. If the structure or ledger is failing, replacement wins on both safety and cost per year of life. An honest contractor will tell you which side of that line you're on — [we do both new builds and repairs](/repairs/deck-repair), so we have no reason to push you toward the expensive option. If the problem is a few soft or rotted boards, our guide to [wood rot repair](/blog/wood-rot-repair-charlotte) shows when epoxy, a patch or a new board is the right fix.
+If the framing and footings are sound and only the surface is worn, a repair and re-stain buys years for a fraction of a rebuild. If the structure or ledger is failing, replacement wins on both safety and cost per year of life. An honest contractor will tell you which side of that line you're on. [We do both new builds and repairs](/repairs/deck-repair), so we have no reason to push you toward the expensive option. If the problem is a few soft or rotted boards, our guide to [wood rot repair](/blog/wood-rot-repair-charlotte) shows when epoxy, a patch or a new board is the right fix, and our guide to [deck repair or replace in Charlotte](/blog/deck-repair-or-replace-charlotte) lists the signs on each side of that line.
 
 ## How to Budget Your Deck Project
 
 1. **Measure the footprint.** Length times width gives square footage (a common Charlotte backyard deck runs 250-400 sq ft).
-2. **Pick material by maintenance tolerance, not just price.** Pressure-treated is cheapest today; composite is cheapest over 10+ years.
+2. **Pick material by maintenance tolerance, not just price.** Pressure-treated is cheapest today and usually still wins at 10 years; composite pays off over a longer stay.
 3. **Decide on height and features early.** Elevation, stairs, and a roof are the line items that move the total the most.
 4. **Get tear-out, permits, and inspections in writing.** These are the most common "surprise" costs on a rebuild.
 
