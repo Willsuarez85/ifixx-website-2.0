@@ -12,14 +12,28 @@
  *   2. At submit time, forms call payload() and get the resolved attribution plus the
  *      page identity (source + page_path + landing_page + referrer).
  *
- * Resolution order at submit time: sessionStorage -> localStorage (if not expired)
- * -> the _gcl_aw cookie left by the Google Ads tag (gclid only).
- * The session and localStorage sets are taken whole, never merged key by key, so a
- * lead can never carry the campaign of one visit with the gclid of another. For the
- * same reason a new attributed URL replaces the whole stored set (keys it does not
- * carry are cleared), and the cookie fallback is skipped when the resolved visit
- * came from a non-Google or non-paid source, or when the cookie is older than the
- * visit (it would be the click of an earlier campaign).
+ * Three records, all kept 90 days:
+ *   - last touch (`ifixx_attr` + the flat session keys): the last visit whose URL carried
+ *     any attribution parameter. A new attributed URL replaces the whole set, so the utm_*
+ *     fields a lead sends always describe one single visit.
+ *   - ad click (`ifixx_ad_click`): the last visit that carried a Google Ads click id
+ *     (gclid, gbraid or wbraid). Only a newer ad click replaces it. A later visit with
+ *     other tags (a Business Profile link, a social post, an email) never clears it, so a
+ *     lead keeps the click id Google needs to credit the ad.
+ *   - first touch (`ifixx_first_touch`): the first page ever seen, with its referrer and
+ *     whatever tags it carried. Never overwritten while it is valid.
+ *
+ * Resolution order at submit time: utm_* come from the last touch (sessionStorage ->
+ * localStorage). The click ids come from the last touch when it has them, otherwise from
+ * the ad click record (taken as one set, never mixed), otherwise from the _gcl_aw cookie
+ * left by the Google Ads tag (gclid only). The cookie fallback is skipped when the
+ * resolved visit came from a non-Google or non-paid source, or when the cookie is older
+ * than the visit (it would be the click of an earlier campaign).
+ *
+ * Every submission also gets a lead id, generated in the browser at submit time. The form
+ * sends it to /api/lead, which records it on the CRM contact, and the thank-you page sends
+ * it as the transaction_id of the Ads conversion. The same lead can then never be counted
+ * twice, and a test or spam lead can be retracted from Google by that id.
  *
  * Inlined in the <head> by src/components/common/AttributionScript.astro, which is
  * included by BaseLayout and LandingLayout. It exposes window.ifixxAttribution so
@@ -46,6 +60,10 @@
   var SESSION_FIRST_PAGE_KEY = 'ifixx_first_page';
   var SESSION_FIRST_REFERRER_KEY = 'ifixx_first_referrer';
   var MAX_VALUE_LENGTH = 500;
+  var CLICK_KEYS = ['gclid', 'gbraid', 'wbraid'];
+  var AD_CLICK_KEY = 'ifixx_ad_click';
+  var FIRST_TOUCH_KEY = 'ifixx_first_touch';
+  var LEAD_ID_KEY = 'ifixx_lead_id';
 
   // Storage can throw (Safari private mode, blocked cookies). Attribution must never
   // be the reason a lead form fails to submit.
@@ -87,6 +105,54 @@
     } catch (e) {
       /* no-op */
     }
+  }
+
+  /**
+   * A record kept in both storages: the tab keeps its own copy, and localStorage lets
+   * a later visit in another tab or days later find it. Reading takes the newest valid
+   * one of the two.
+   */
+  function storeRecord(key, record) {
+    var raw = JSON.stringify(record);
+    sessionSet(key, raw);
+    try {
+      window.localStorage.setItem(key, raw);
+    } catch (e) {
+      /* no-op */
+    }
+  }
+
+  function parseRecord(raw) {
+    if (!raw) return null;
+    try {
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      var savedAt = Number(parsed.t);
+      if (!isFinite(savedAt) || Date.now() - savedAt > MAX_AGE_MS) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readRecord(key) {
+    var fromSession = parseRecord(sessionGet(key));
+    var fromLocal = null;
+    try {
+      fromLocal = parseRecord(window.localStorage.getItem(key) || '');
+    } catch (e) {
+      fromLocal = null;
+    }
+    if (fromSession && fromLocal) return Number(fromLocal.t) > Number(fromSession.t) ? fromLocal : fromSession;
+    return fromSession || fromLocal;
+  }
+
+  function hasClickId(source) {
+    if (!source) return false;
+    for (var i = 0; i < CLICK_KEYS.length; i++) {
+      if (source[CLICK_KEYS[i]]) return true;
+    }
+    return false;
   }
 
   function readCookie(name) {
@@ -180,10 +246,18 @@
     }
   }
 
+  function copyParams(source) {
+    var out = {};
+    for (var i = 0; i < PARAM_KEYS.length; i++) {
+      if (source && source[PARAM_KEYS[i]]) out[PARAM_KEYS[i]] = source[PARAM_KEYS[i]];
+    }
+    return out;
+  }
+
   /**
-   * Records the first page of the visit always, and the full attribution set
-   * whenever the URL carries one. A new attributed visit overwrites the stored set
-   * (last click wins, which is how Google Ads reports the conversion anyway).
+   * Records the first page of the visit always, the first touch once, and the full
+   * attribution set whenever the URL carries one. A new attributed visit overwrites the
+   * last-touch set; only a new ad click overwrites the stored ad click.
    */
   function capture() {
     if (!sessionGet(SESSION_FIRST_PAGE_KEY)) {
@@ -195,22 +269,41 @@
     try {
       params = new URLSearchParams(window.location.search);
     } catch (e) {
-      return;
+      params = null;
     }
 
     var found = {};
-    for (var i = 0; i < PARAM_KEYS.length; i++) {
+    for (var i = 0; params && i < PARAM_KEYS.length; i++) {
       var value = params.get(PARAM_KEYS[i]);
       if (value) found[PARAM_KEYS[i]] = String(value).slice(0, MAX_VALUE_LENGTH);
     }
 
+    var now = Date.now();
+    var landingPage = currentPath();
+    var referrer = String(document.referrer || '').slice(0, MAX_VALUE_LENGTH);
+
+    // First touch: the first page ever seen, tagged or not. Kept while valid.
+    if (!readRecord(FIRST_TOUCH_KEY)) {
+      var first = copyParams(found);
+      first.t = now;
+      first.landing_page = landingPage;
+      first.referrer = referrer;
+      storeRecord(FIRST_TOUCH_KEY, first);
+    }
+
     if (!hasAnyParam(found)) return;
 
-    var landingPage = currentPath();
-    var referrer = document.referrer || '';
+    // Ad click: its own record, replaced only by a newer click id.
+    if (hasClickId(found)) {
+      var click = copyParams(found);
+      click.t = now;
+      click.landing_page = landingPage;
+      storeRecord(AD_CLICK_KEY, click);
+    }
 
-    // Replace the whole set: a key the new URL does not carry is cleared, otherwise
-    // a Facebook visit in the same tab would keep the gclid of an earlier Google click.
+    // Last touch: replace the whole set, so a key the new URL does not carry is
+    // cleared and the utm_* of a lead always describe one single visit. The click id
+    // of an earlier ad visit is not lost: it lives on in the ad click record.
     for (var j = 0; j < PARAM_KEYS.length; j++) {
       var key = PARAM_KEYS[j];
       if (found[key]) sessionSet(key, found[key]);
@@ -219,7 +312,7 @@
     sessionSet(SESSION_LANDING_KEY, landingPage);
     sessionSet(SESSION_REFERRER_KEY, referrer);
 
-    found.t = Date.now();
+    found.t = now;
     sessionSet(SESSION_TIME_KEY, String(found.t));
     found.landing_page = landingPage;
     found.referrer = referrer;
@@ -244,6 +337,17 @@
     var resolved = {};
     for (var i = 0; i < PARAM_KEYS.length; i++) {
       resolved[PARAM_KEYS[i]] = (base && base[PARAM_KEYS[i]]) || '';
+    }
+
+    // The last touch carried no click id: the last ad click still counts. Its ids are
+    // taken as one set, never mixed with ids from another visit.
+    if (!hasClickId(resolved)) {
+      var click = readRecord(AD_CLICK_KEY);
+      if (hasClickId(click)) {
+        for (var c = 0; c < CLICK_KEYS.length; c++) {
+          resolved[CLICK_KEYS[c]] = click[CLICK_KEYS[c]] || '';
+        }
+      }
     }
 
     // Last resort for the click id: the cookie the Google Ads tag drops on the
@@ -297,9 +401,64 @@
    * name of the form; when a component cannot know it (generic component reused on
    * many pages), the label is derived from the path.
    */
+  function summary(record, keys) {
+    if (!record) return null;
+    var out = { at: Number(record.t) || 0, landing_page: record.landing_page || '' };
+    for (var i = 0; i < keys.length; i++) {
+      if (record[keys[i]]) out[keys[i]] = record[keys[i]];
+    }
+    return out;
+  }
+
+  /** First touch, last tagged visit and last ad click, for the CRM record of the lead. */
+  function touches() {
+    var session = readSession();
+    var last = null;
+    if (hasAnyParam(session)) {
+      last = session;
+      last.landing_page = sessionGet(SESSION_LANDING_KEY);
+      last.t = Number(sessionGet(SESSION_TIME_KEY)) || 0;
+    } else {
+      var local = readLocal();
+      if (hasAnyParam(local)) last = local;
+    }
+    var utm = ['utm_source', 'utm_medium', 'utm_campaign'];
+    return {
+      first: summary(readRecord(FIRST_TOUCH_KEY), utm.concat(['referrer'])),
+      last: summary(last, utm),
+      ad_click: (function () {
+        var click = readRecord(AD_CLICK_KEY);
+        return hasClickId(click) ? summary(click, utm.concat(CLICK_KEYS)) : null;
+      })()
+    };
+  }
+
+  /** A new id for the lead being submitted, kept in the tab for the thank-you page. */
+  function newLeadId() {
+    var id = '';
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        id = window.crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+      }
+    } catch (e) {
+      id = '';
+    }
+    if (!id) id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    id = 'web-' + id;
+    sessionSet(LEAD_ID_KEY, id);
+    return id;
+  }
+
+  /** The id of the last lead submitted in this tab ('' if none). */
+  function leadId() {
+    return sessionGet(LEAD_ID_KEY);
+  }
+
   function payload(formLabel) {
     var attribution = get();
     return {
+      lead_id: newLeadId(),
+      touches: touches(),
       utm_source: attribution.utm_source,
       utm_medium: attribution.utm_medium,
       utm_campaign: attribution.utm_campaign,
@@ -319,6 +478,7 @@
     capture: capture,
     get: get,
     payload: payload,
+    leadId: leadId,
     sourceFromPath: sourceFromPath
   };
 

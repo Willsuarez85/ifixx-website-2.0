@@ -137,6 +137,18 @@ const pageGraph = {
         });
       });
     });
+
+    // Text-message taps (sms: links): one GA4 event per tap. Delegated, so links
+    // rendered after load count too.
+    document.addEventListener('click', function(event) {
+      var target = event.target;
+      var link = target && target.closest ? target.closest('a[href^="sms:"]') : null;
+      if (!link || typeof gtag === 'undefined') return;
+      gtag('event', 'sms_click', {
+        'event_category': 'engagement',
+        'event_label': link.getAttribute('href').replace('sms:', '')
+      });
+    });
   </script>
   <!-- End Google Tag -->
 

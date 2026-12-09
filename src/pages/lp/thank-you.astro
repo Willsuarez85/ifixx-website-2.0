@@ -172,11 +172,16 @@ const seo = {
     // BEFORE the conversion event, so it travels with the conversion hit.
     if (window.ifixxEC) window.ifixxEC.apply();
     // Lead Form Submit conversion — fires when user reaches thank-you page after form submission
-    gtag('event', 'conversion', {
+    var conversion = {
       'send_to': 'AW-17542077404/mVQ-CKbl7PIbENy326xB',  // Lead Form Submit conversion
       'value': 50.0,
       'currency': 'USD'
-    });
+    };
+    // The lead id the form sent to the CRM. Google counts one conversion per id, so a
+    // reload of this page is not a second lead, and the id can retract a test or spam lead.
+    var leadId = window.ifixxAttribution ? window.ifixxAttribution.leadId() : '';
+    if (leadId) conversion['transaction_id'] = leadId;
+    gtag('event', 'conversion', conversion);
   }
   // Used once: never reused by a later page view
   if (window.ifixxEC) window.ifixxEC.clear();
