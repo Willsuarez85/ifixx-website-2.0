@@ -48,7 +48,11 @@ export const POST: APIRoute = async ({ request }) => {
             // landing_page = first page of the attributed visit (may be days earlier)
             page_path,
             landing_page,
-            referrer
+            referrer,
+            // Lead id generated at submit (also the Ads conversion transaction_id) and the
+            // visit history behind the lead; recorded as a CRM note, validated there.
+            lead_id,
+            touches
         } = data;
 
         // 1. Validation
@@ -114,7 +118,9 @@ export const POST: APIRoute = async ({ request }) => {
                 wbraid,
                 page_path,
                 landing_page,
-                referrer
+                referrer,
+                lead_id,
+                touches
             },
             { apiKey: GHL_API_KEY, locationId: GHL_LOCATION_ID, origin: new URL(request.url).origin },
             requestStartedAt
