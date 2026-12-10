@@ -16,6 +16,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import AttributionScript from '../components/common/AttributionScript.astro';
 import EnhancedConversionsScript from '../components/common/EnhancedConversionsScript.astro';
+import AdsContactTags from '../components/common/AdsContactTags.astro';
 
 // Medidas reales de la imagen por defecto. Una ogImage propia de la pagina sale sin
 // medidas: declarar unas que no son le miente a quien arma la vista previa.
@@ -115,6 +116,7 @@ const pageGraph = {
 
   <AttributionScript />
   <EnhancedConversionsScript />
+  <AdsContactTags />
 
   <!-- Click-to-Call Tracking -->
   <script is:inline>
