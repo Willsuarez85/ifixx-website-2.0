@@ -1,0 +1,9 @@
+---
+// Inlines src/scripts/ads-contact-tags.js into the <head>, after the gtag() stub:
+// website call forwarding number for ad visitors and the text click conversion.
+// The ?raw import keeps ONE copy of the implementation: edit the .js file only.
+import adsContactScript from '../../scripts/ads-contact-tags.js?raw';
+---
+
+<!-- Google Ads contact tags: website call forwarding number and text click conversion -->
+<script is:inline set:html={adsContactScript} />
