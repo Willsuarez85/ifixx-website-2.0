@@ -69,7 +69,7 @@ Get that right and the deck lasts decades. Get it wrong and no amount of nice de
 - **Cedar.** Better looking, more stable, more resistant to rot. A step up without jumping to composite pricing.
 - **Composite.** Roughly double the material cost of pressure-treated, and then you mostly stop thinking about it. No splinters, no sealing, no annual weekend lost to a sander.
 
-We will price two of these side by side so the decision is yours and it is made on real numbers.
+We will price two of these side by side so the decision is yours and it is made on real numbers. If you want to run the numbers first, our guide to [wood vs composite decking in Charlotte](/blog/wood-vs-composite-decking-charlotte) lays out the 10-year math.
 
 ## Ground level, elevated, or multi-level
 

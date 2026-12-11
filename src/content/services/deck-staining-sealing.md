@@ -10,7 +10,7 @@ heroImage: "/images/projects/deck-wood-railing-south-charlotte.webp"
 # Surface prep is described as part of the staining job only; iFIXX does not sell
 # cleaning as a separate service.
 pageCopy:
-  heroIntro: "iFIXX restores weathered decks and porch floors in South Charlotte and nearby Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land: surface prep, sanding, staining or sealing, and paint where paint is the right finish. Text photos to (980) 391-6833 and a real person calls you back with an estimate the same business day; when the deck needs a closer look, we visit first."
+  heroIntro: "iFIXX restores weathered decks and porch floors in South Charlotte and nearby Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land: surface prep, sanding, staining or sealing, and paint where paint is the right finish. Text photos to (980) 391-6833 and a real person calls you back with an estimate, usually within 24 hours; when the deck needs a closer look, we visit first."
   heroBadges:
     - "Repairs Before Stain"
     - "Text Photos for an Estimate"
@@ -40,7 +40,7 @@ signs:
   - "Nobody remembers when the deck was last sealed"
 processSteps:
   - title: "Text photos for an estimate"
-    description: "Send photos of the deck surface, the railings, the steps, and any soft or peeling spots to (980) 391-6833. A real person calls you back with the estimate the same business day, or sets up a visit when the deck needs a closer look."
+    description: "Send photos of the deck surface, the railings, the steps, and any soft or peeling spots to (980) 391-6833. A real person calls you back with the estimate, usually within 24 hours, or sets up a visit when the deck needs a closer look."
   - title: "Repairs first"
     description: "Soft boards, loose railings, and popped fasteners get fixed before any finish goes on. A new finish over bad wood only hides the problem."
   - title: "Surface prep"
@@ -49,7 +49,7 @@ processSteps:
     description: "The finish you chose goes on the deck, the railings, and the steps, and we walk the deck with you before we call it done."
 faqs:
   - q: "Do you do deck staining near me?"
-    a: "If you are in South Charlotte, Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, or Indian Land, yes. Text photos of the deck to (980) 391-6833 and a real person calls you back with an estimate the same business day. If the photos leave questions, we come look before we price it."
+    a: "If you are in South Charlotte, Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, or Indian Land, yes. Text photos of the deck to (980) 391-6833 and a real person calls you back with an estimate, usually within 24 hours. If the photos leave questions, we come look before we price it."
   - q: "What is the difference between sealing and staining a deck?"
     a: "A clear sealer keeps the natural look of the wood and helps keep water from soaking in. A stain adds color, and the more color it carries, the more of the grain it covers. Which one fits depends on the wood, what is on it now, and the look you want, and we tell you what we would use at the estimate."
   - q: "What does deck restoration include?"

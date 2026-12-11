@@ -9,7 +9,7 @@ heroImage: "/images/projects/deck-wood-exterior-patio.webp"
 # are the Deck Repair ad lines that convert ("Repair Or Replace Honestly", "Local Insured
 # Deck Crew", "A Real Person Answers", text us photos).
 pageCopy:
-  heroIntro: "iFIXX repairs rotten or soft deck boards, loose railings, broken steps, wood rot, porch floors, and porch screens in South Charlotte and nearby Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land. Text photos to (980) 391-6833 and a real person calls you back with an estimate the same business day; bigger jobs get an in-person visit first."
+  heroIntro: "iFIXX repairs rotten or soft deck boards, loose railings, broken steps, wood rot, porch floors, and porch screens in South Charlotte and nearby Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land. Text photos to (980) 391-6833 and a real person calls you back with an estimate, usually within 24 hours; bigger jobs get an in-person visit first."
   heroBadges:
     - "Repair or Replace, Honestly"
     - "Text Photos for an Estimate"
@@ -42,14 +42,14 @@ processSteps:
   - title: "Text photos of the problem"
     description: "Send photos to (980) 391-6833 with a line about what feels wrong. A wide shot of the deck, close-ups of the soft spots, the stairs, and where the deck meets the house tell us most of what we need."
   - title: "A real person calls you back"
-    description: "Someone from our team looks at the photos and calls you with the estimate the same business day. Bigger jobs, and anything structural, get an in-person visit before the final price."
+    description: "Someone from our team looks at the photos and calls you with the estimate, usually within 24 hours. Bigger jobs, and anything structural, get an in-person visit before the final price."
   - title: "Repair or replace, honestly"
     description: "We price the repair that fixes the problem. If the framing or the posts are too far gone, we say so and scope a rebuild instead of patching something unsafe."
   - title: "Fix it and walk it with you"
     description: "Failed boards and framing replaced, railings and steps re-secured, the water that caused the rot dealt with, and the deck walked with you before we leave."
 faqs:
   - q: "Do you do deck repair near me in Charlotte?"
-    a: "In South Charlotte and the towns around it, yes: Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land. Text photos to (980) 391-6833 and a real person calls you back with an estimate the same business day. If you are close by but not on that list, ask and we will tell you honestly."
+    a: "In South Charlotte and the towns around it, yes: Ballantyne, Matthews, Mint Hill, Pineville, Waxhaw, Weddington, Fort Mill, and Indian Land. Text photos to (980) 391-6833 and a real person calls you back with an estimate, usually within 24 hours. If you are close by but not on that list, ask and we will tell you honestly."
   - q: "Can you repair a loose deck railing?"
     a: "Yes. A railing that moves usually comes down to a loose or rotted post, fasteners that have failed, or a post that was never anchored well. We find which one it is, re-secure or replace the post, and replace missing or broken balusters so the railing holds when someone leans on it."
   - q: "Do you repair wood rot on decks?"
@@ -61,7 +61,7 @@ faqs:
   - q: "Can you repair torn porch screens?"
     a: "Yes. Torn screens, panels a dog pushed through, mesh that sags away from the frame, and spline that has dried out and popped loose. We re-stretch or replace the screen panel by panel, put in new spline so the mesh stays tight, and can use a heavier pet-resistant screen on the panels that take the most abuse. If the frame itself is soft, we repair the wood first, because new screen on rotten wood does not hold."
   - q: "How fast do I get a deck repair estimate?"
-    a: "Text photos to (980) 391-6833 with a line about what is wrong, and a real person calls you back with the estimate the same business day. Business hours are Monday to Saturday, 8:30am to 5:30pm. Bigger or structural jobs get an in-person visit before the final price. The estimate is free, and you get the price before any work starts."
+    a: "Text photos to (980) 391-6833 with a line about what is wrong, and a real person calls you back with the estimate, usually within 24 hours. Business hours are Monday to Saturday, 8:30am to 5:30pm. Bigger or structural jobs get an in-person visit before the final price. The estimate is free, and you get the price before any work starts."
 relatedServices:
   - "deck-staining-sealing"
   - "decks"
@@ -81,7 +81,7 @@ We work in [South Charlotte](/service-areas/south-charlotte), Ballantyne, Matthe
 
 Plenty of companies only want the rebuild. We would rather fix the deck you have, because most of the time that is what it needs, and because the homeowner who gets an honest answer this year is the one who calls us for the porch next year.
 
-So we check the surface, the stairs, the railings, and the point where the deck attaches to the house. Then we tell you whether you are looking at a finish problem, a board problem, or a structural one, and we price only that. If the framing or the posts are too far gone, we say so and scope a rebuild instead of patching something unsafe.
+So we check the surface, the stairs, the railings, and the point where the deck attaches to the house. Then we tell you whether you are looking at a finish problem, a board problem, or a structural one, and we price only that. If the framing or the posts are too far gone, we say so and scope a rebuild instead of patching something unsafe. Want to check your own deck first? Our guide to [deck repair or replace in Charlotte](/blog/deck-repair-or-replace-charlotte) walks through the signs in the railing, the boards and the framing.
 
 If the deck shifts underfoot, a railing moves, or the steps feel loose, stay off that area until someone has looked at it.
 
@@ -105,7 +105,7 @@ Once the boards and the framing are solid, a gray or peeling deck gets its finis
 
 ## How the estimate works
 
-Text photos to [(980) 391-6833](sms:+19803916833) with a line about what feels wrong. A wide shot of the deck, close-ups of the soft spots, the stairs, and the spot where the deck meets the house tell us most of what we need. A real person looks at them and calls you back with the estimate the same business day. Bigger jobs, and anything structural, get an in-person visit before the final price. The estimate is free, and you get the price before any work starts.
+Text photos to [(980) 391-6833](sms:+19803916833) with a line about what feels wrong. A wide shot of the deck, close-ups of the soft spots, the stairs, and the spot where the deck meets the house tell us most of what we need. A real person looks at them and calls you back with the estimate, usually within 24 hours. Bigger jobs, and anything structural, get an in-person visit before the final price. The estimate is free, and you get the price before any work starts.
 
 ## A local insured deck crew, and a real person answers
 
